@@ -1,0 +1,58 @@
+{
+  "name": "aloqa-desktop",
+  "version": "1.0.0",
+  "description": "Aloqa - Onlayn ovozli, video qo'ng'iroqlar va xabarlar",
+  "main": "src/main.js",
+  "author": "Aloqa",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --ia32 --x64 --publish never"
+  },
+  "dependencies": {
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.aistudio.aloqa.desktop",
+    "productName": "Aloqa",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/aloqa.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "ia32",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aloqa",
+      "installerIcon": "assets/aloqa.ico",
+      "uninstallerIcon": "assets/aloqa.ico",
+      "installerHeaderIcon": "assets/aloqa.ico",
+      "artifactName": "Aloqa-Setup-${version}.${ext}"
+    }
+  }
+}
